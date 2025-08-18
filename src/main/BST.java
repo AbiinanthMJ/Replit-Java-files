@@ -31,11 +31,11 @@ class BST{
   public boolean isEmpty(){
     return root==null;
   }
-  public insert(int value){
-    return insert(root,value);
+  public void insert(int value){
+    root = insert(root,value);
   }
   //inserting the value in the tree
-  publc insert(node node ,int value ){
+  public node insert(node node ,int value ){
     if(node ==null){
       node = new node(value);
       return node ;
