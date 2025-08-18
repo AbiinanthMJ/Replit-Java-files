@@ -1,17 +1,55 @@
 import java.util.*;
-class Main{
-   private int value;
-  private Main left;
-  private Main right;
-  //constructor
-  public Main(int value){
-    this.value = value;
+class BST{
+  class node{
+    private int value;
+    private node left;
+    private node right;
+    private int height;
+    //constructor
+    public node(int value){
+      this.value = value;
+    }
+    //getter function
+    public int getvalue(){
+      return value ;
+    }
   }
-  //getter function
-  public int getvalue(){
-    return value ;
+  private node root;
+  public BST(){
+    
+  }
+  //yet to be defined 
+  public int height(node node){
+    if(node==null){
+      return -1;
+    }
+    else{
+      return node.height;
+    }
+  }
+  //while the root node is empty;
+  public boolean isEmpty(){
+    return root==null;
+  }
+  public insert(int value){
+    return insert(root,value);
+  }
+  //inserting the value in the tree
+  publc insert(node node ,int value ){
+    if(node ==null){
+      node = new node(value);
+      return node ;
+    }
+    if(value<node.value){
+        node.left=insert(node.left,value);
+    }
+    if(value>node.value){
+        node.right=insert(node.right,value);
+    }
+    node.height = Math.max(height(node.left),height(node.right))+1;
+    return node;
   }
   public static void main(String[] args){
-    System.out.print("this is from main function ");
+    
   }
 }
