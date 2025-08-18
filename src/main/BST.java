@@ -36,17 +36,17 @@ class BST{
   }
   //inserting the value in the tree
   public node insert(node node ,int value ){
-    if(node ==null){
+    if(node ==null){// this is because we need to create a new node when ever the node becomes null;
       node = new node(value);
       return node ;
     }
-    if(value<node.value){
+    if(value<node.value){// until the value is less than the node value we need to go to the left of the tree
         node.left=insert(node.left,value);
     }
     if(value>node.value){
         node.right=insert(node.right,value);
     }
-    node.height = Math.max(height(node.left),height(node.right))+1;
+    node.height = Math.max(height(node.left),height(node.right))+1;//how is height calculated ???
     return node;
   }
   public static void main(String[] args){
