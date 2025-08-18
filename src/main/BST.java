@@ -1,10 +1,10 @@
 import java.util.*;
-class BST{
+class Main{
    private int value;
-  private BST left;
-  private BST right;
+  private Main left;
+  private Main right;
   //constructor
-  public BST(int value){
+  public Main(int value){
     this.value = value;
   }
   //getter function
@@ -12,6 +12,6 @@ class BST{
     return value ;
   }
   public static void main(String[] args){
-    System.out.print("this is from main functio ");
+    System.out.print("this is from main function ");
   }
 }
