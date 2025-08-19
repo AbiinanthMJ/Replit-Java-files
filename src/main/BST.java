@@ -1,76 +1,100 @@
 import java.util.*;
-class BST{
-  class node{
+
+class BST {
+  class node {
     private int value;
     private node left;
     private node right;
     private int height;
-    //constructor
-    public node(int value){
+
+    // constructor
+    public node(int value) {
       this.value = value;
     }
-    //getter function
-    public int getvalue(){
-      return value ;
+
+    // getter function
+    public int getvalue() {
+      return value;
     }
   }
+
   private node root;
-  public BST(){
-    
+
+  public BST() {
+
   }
-  //yet to be defined 
-  public int height(node node){
-    if(node==null){
+
+  // yet to be defined
+  public int height(node node) {
+    if (node == null) {
       return -1;
-    }
-    else{
+    } else {
       return node.height;
     }
   }
-  //while the root node is empty;
-  public boolean isEmpty(){
-    return root==null;
+
+  // while the root node is empty;
+  public boolean isEmpty() {
+    return root == null;
   }
-  public void insert(int value){
-    root = insert(root,value);
+
+  public void insert(int value) {
+    root = insert(root, value);
   }
-  //inserting the value in the tree
-  public node insert(node node ,int value ){
-    if(node ==null){// this is because we need to create a new node when ever the node becomes null;
+
+  // inserting the value in the tree
+  public node insert(node node, int value) {
+    if (node == null) {// this is because we need to create a new node when ever the node becomes null;
       node = new node(value);
-      return node ;
+      return node;
     }
-    if(value<node.value){// until the value is less than the node value we need to go to the left of the tree
-        node.left=insert(node.left,value);
+    if (value < node.value) {// until the value is less than the node value we need to go to the left of the
+                             // tree
+      node.left = insert(node.left, value);
     }
-    if(value>node.value){
-        node.right=insert(node.right,value);
+    if (value > node.value) {
+      node.right = insert(node.right, value);
     }
-    node.height = Math.max(height(node.left),height(node.right))+1;//how is height calculated ??? --The maximum of the right hand side and the left hand side
+    node.height = Math.max(height(node.left), height(node.right)) + 1;// how is height calculated ??? --The maximum of
+                                                                      // the right hand side and the left hand side
     return node;
   }
-  public boolean balanced(){
+
+  public boolean balanced() {
     return balanced(root);
   }
-  public boolean balanced(node node){
-    if(node == null){
+
+  public boolean balanced(node node) {
+    if (node == null) {
       return true;
     }
-    return Math.abs(height(node.left)-height(node.right))<=1 && balanced(node.left) && balanced(node.right);
+    return Math.abs(height(node.left) - height(node.right)) <= 1 && balanced(node.left) && balanced(node.right);
   }
-  public void display(){
-    display(root,"");
+
+  public void display() {
+    display(root, "");
   }
-  public void display(node node,String indent){
-    if(node == null){
-      return ;
+
+  public void display(node node, String indent) {
+    if (node == null) {
+      return;
     }
-    System.out.println(indent+node.value);
-    display(node.left,indent+"\t");
-    display(node.right,indent+"\t");
+    System.out.println(indent + node.value);
+    display(node.left, indent + "\t");
+    display(node.right, indent + "\t");
   }
-  
-  public static void main(String[] args){
-    
+
+  public void populatesortedarray(int[] arr) {
+    populatesortedarray(arr, 0, arr.length);
+  }
+
+  public void populatesortedarray(int[] arr, int start, int end) {
+    if (start >= end) {
+      return;
+    }
+    int mid = (start + end) / 2;
+    insert(arr[mid]);
+    populatesortedarray(arr, start, mid);
+    populatesortedarray(arr, mid + 1, end);
   }
 }
