@@ -80,8 +80,8 @@ class BST {
       return;
     }
     System.out.println(indent + node.value);
-    display(node.left, indent + "\t");
-    display(node.right, indent + "\t");
+    display(node.left,  " : left of the node "+node.value);
+    display(node.right, " : right of the node "+node.value);
   }
 
   public void populatesortedarray(int[] arr) {
