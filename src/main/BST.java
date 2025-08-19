@@ -58,6 +58,17 @@ class BST{
     }
     return Math.abs(height(node.left)-height(node.right))<=1 && balanced(node.left) && balanced(node.right);
   }
+  public void display(){
+    display(root,"");
+  }
+  public void display(node node,String indent){
+    if(node == null){
+      return ;
+    }
+    System.out.println(indent+node.value);
+    display(node.left,indent+"\t");
+    display(node.right,indent+"\t");
+  }
   
   public static void main(String[] args){
     
