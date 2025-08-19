@@ -46,7 +46,7 @@ class BST{
     if(value>node.value){
         node.right=insert(node.right,value);
     }
-    node.height = Math.max(height(node.left),height(node.right))+1;//how is height calculated ???
+    node.height = Math.max(height(node.left),height(node.right))+1;//how is height calculated ??? --The maximum of the right hand side and the left hand side
     return node;
   }
   public static void main(String[] args){
