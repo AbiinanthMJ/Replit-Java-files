@@ -49,6 +49,16 @@ class BST{
     node.height = Math.max(height(node.left),height(node.right))+1;//how is height calculated ??? --The maximum of the right hand side and the left hand side
     return node;
   }
+  public boolean balanced(){
+    return balanced(root);
+  }
+  public boolean balanced(node node){
+    if(node == null){
+      return true;
+    }
+    return Math.abs(height(node.left)-height(node.right))<=1 && balanced(node.left) && balanced(node.right);
+  }
+  
   public static void main(String[] args){
     
   }
