@@ -1,16 +1,22 @@
-class Main{
-  public static void main(String[] args){
-    BST tree = new BST();
-    tree.insert(10);
-    tree.insert(20);
-    tree.insert(30);
-    tree.insert(40);
-    tree.insert(50);
-    tree.insert(60);
-    tree.insert(70);
-    tree.insert(80);
-    tree.insert(90);
-    tree.insert(100);
-    tree.display();
-  }
+class Main {
+    public static void main(String[] args) {
+        AVLtree tree = new AVLtree();
+        int[] nums = {10, 20, 30, 40, 50, 25};
+
+        for (int n : nums) {
+            tree.insert(n);
+        }
+
+        System.out.println("Preorder traversal:");
+        tree.preorder();
+
+        System.out.println("Inorder traversal:");
+        tree.inorder();
+
+        System.out.println("Postorder traversal:");
+        tree.postorder();
+
+        System.out.println("\nTree height: " + tree.height());
+        System.out.println("Is balanced? " + tree.balanced());
+    }
 }

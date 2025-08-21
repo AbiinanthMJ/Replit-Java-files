@@ -75,13 +75,13 @@ class BST {
     display(root, "");
   }
 
-  public void display(node node, String indent) {
+  public void display(node node, String indent) {//--> Normal method to display the tree prints the left first and then the right when it backtracks
     if (node == null) {
       return;
     }
     System.out.println(indent + node.value);
-    display(node.left,  " : left of the node "+node.value);
-    display(node.right, " : right of the node "+node.value);
+    display(node.left, indent + "\t");
+    display(node.right, indent + "\t");
   }
 
   public void populatesortedarray(int[] arr) {
@@ -97,4 +97,27 @@ class BST {
     populatesortedarray(arr, start, mid);
     populatesortedarray(arr, mid + 1, end);
   }
+  public void inorder() {
+    inorder(root); 
+  }
+  private void inorder(node node) {//top to down -->L N R
+    if (node == null) {
+        return;
+    }
+    inorder(node.left);             
+    System.out.println(node.value + " ");   
+    inorder(node.right);           
+  }
+  public void postorder() {
+    postorder(root); 
+  }
+  private void postorder(node node) {//--->L R N
+    if (node == null) {
+        return;
+    }
+    postorder(node.left);                
+    postorder(node.right); 
+    System.out.println(node.value + " ");
+  }
+  
 }
